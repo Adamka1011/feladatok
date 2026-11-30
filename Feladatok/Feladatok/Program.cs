@@ -11,7 +11,7 @@
              */
 
             //2. írd ki, hogy hány 'film' van a listában
-            
+
             //3. írd ki, hogy van-e 101 hosszú film a listában
 
             //4. töröld ki a 101 hosszú filmet a listából és ezután írd ki újra a lista tartalmát és hogy jelenleg hány film van a listában
