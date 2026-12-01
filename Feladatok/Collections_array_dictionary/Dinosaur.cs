@@ -21,6 +21,10 @@ namespace Collections_array_dictionary
             IsCarnivore = isCarnivore;
         }
 
+        public Dinosaur()
+        {
+        }
+
         public void PrintInfo()
         {
             Console.WriteLine($"{Name}, {Age} years, {Weight} kg, {IsCarnivore}");

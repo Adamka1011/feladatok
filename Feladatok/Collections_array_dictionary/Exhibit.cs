@@ -18,5 +18,10 @@ namespace Collections_array_dictionary
             Capacity = capacity;
             Dinosaurs = new List<Dinosaur>();
         }
+
+        public Exhibit()
+        {
+            Dinosaurs = new List<Dinosaur> { };
+        }
     }
 }
