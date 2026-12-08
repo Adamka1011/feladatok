@@ -293,13 +293,98 @@ namespace Collections_gyakorlas
                 Írd ki a kedvenc gyümölcs szótárban lévő összes ember nevét és a kedvenc gyümölcsük nevét
                 Írd ki, hogy 'jános'-nak mi a kedvenc gyümölcse (a nevét)
                 Változtasd meg 'jános' kedvenc gyümölcsét szilva-ra
-             */
+            */
+            foreach(KeyValuePair<string, Gyumolcs> keyValuePair in kedvencGyumolcs)
+            {
+                string nev = keyValuePair.Key;
+                Gyumolcs kedvencGy = keyValuePair.Value;
 
+                Console.WriteLine($"{nev} kedvenc gyümölcse: {kedvencGy.Nev}");
+            }
+            Console.WriteLine();
+            Gyumolcs janosGyumolcse = kedvencGyumolcs["jános"];
+            Console.WriteLine($"János kedvenc gyümölcse: {janosGyumolcse.Nev}");
+
+            kedvencGyumolcs["jános"] = szilva;
+            Gyumolcs janosGyumolcse2 = kedvencGyumolcs["jános"];
+            Console.WriteLine($"János kedvenc gyümölcse: {janosGyumolcse2.Nev}");
             /*
                 Írd ki azoknak az embereknek a nevét, kedvenc gyümölcsének nevét és súlyát, akiknek a kedvenc gyümölcse 0.5 súly fölött van
                 Írd ki, hogy mi 'géza a kedvenc gyümölcse (neve és súlya)
                 Vedd fel 'ödön'-t a dictionary-be és legyen a kedvencs gyümölcse az alma
-             */
+            */
+            Console.WriteLine("\n0.5 súly felett:");
+            foreach (KeyValuePair<string, Gyumolcs> keyValuePair in kedvencGyumolcs)
+            {
+                string nev = keyValuePair.Key;
+                Gyumolcs kedvencGy = keyValuePair.Value;
+                if (kedvencGy.Suly > 0.5)
+                {
+                    Console.WriteLine($"{nev} kedvenc gyümölcse: {kedvencGy.Nev}, súly: {kedvencGy.Suly}");
+                }
+            }
+
+            Console.WriteLine();
+            Gyumolcs gezaKedvence = kedvencGyumolcs["géza"];
+            Console.WriteLine($"Géza kedvenc gyümölcse: {gezaKedvence.Nev}, súly: {gezaKedvence.Suly}");
+
+            kedvencGyumolcs["ödön"] = alma;
+
+
+            /*
+            * Írd ki azon emberek nevét , kedvenc gyümölcsének nevét, színét és árát
+            * akik kedvenc gyümölcse 'piros' ÉS az ára 90 fölött van
+            */
+            Console.WriteLine("\npiros és ár 90 felett:");
+            foreach (KeyValuePair<string, Gyumolcs> keyValuePair in kedvencGyumolcs)
+            {
+                string nev = keyValuePair.Key;
+                Gyumolcs kedvencGy = keyValuePair.Value;
+                if (kedvencGy.Ar > 90 && kedvencGy.Szin == "piros")
+                {
+                    Console.WriteLine($"{nev} kedvenc gyümölcse: {kedvencGy.Nev}, ár: {kedvencGy.Ar}, szín: {kedvencGy.Szin}");
+                }
+            }
+
+            /* !!!!! Az egészet egy for/foreach ciklussal oldd meg:
+            * 
+            * Azok az emberek, akiknek a kedvenc gyümölcse 'piros':
+            *  - írd ki az ember nevét és a gyümölcs nevét és színét és súlyát
+            * Azok az emberek, akinek a kedvenc gyümölcse 'zöld'
+            *  - ha a gyümölcs súlya 0.5 alatt van: 
+            *      -  írd ki az ember nevét és a gyümölcs nevét és színét és súlyát
+            *  - ha a gyümölcs súlya 0.5 felett van: 
+            *      -  írd ki az ember nevét és a gyümölcs nevét és színét és árát
+            */
+            Console.WriteLine("\nSok ágas foreach:");
+            foreach (KeyValuePair<string, Gyumolcs> keyValuePair in kedvencGyumolcs)
+            {
+                string nev = keyValuePair.Key;
+                Gyumolcs kedvencGy = keyValuePair.Value;
+                if (kedvencGy.Szin == "piros")
+                {
+                    Console.WriteLine($"{nev} kedvenc gyümölcse: {kedvencGy.Nev}, súly: {kedvencGy.Suly}, szín: {kedvencGy.Szin}");
+                }
+                else if (kedvencGy.Szin == "zöld")
+                {
+                    if(kedvencGy.Suly < 0.5)
+                    {
+                        Console.WriteLine($"{nev} kedvenc gyümölcse: {kedvencGy.Nev}, súly: {kedvencGy.Suly}, szín: {kedvencGy.Szin}");
+                    }
+                    else if (kedvencGy.Suly > 0.5)
+                    {
+                        Console.WriteLine($"{nev} kedvenc gyümölcse: {kedvencGy.Nev}, ár: {kedvencGy.Ar}, szín: {kedvencGy.Szin}");
+                    }
+                    else
+                    {
+                        Console.WriteLine("Ez fix egy zöld gyümölcs ami 0.5 kg");
+                    }
+                }
+                else
+                {
+                    Console.WriteLine($"{nev} gyümölcse nincs egyik kategóriában sem");
+                }
+            }
 
             #endregion
 
