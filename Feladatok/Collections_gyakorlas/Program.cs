@@ -1,4 +1,6 @@
-﻿namespace Collections_gyakorlas
+﻿using System;
+
+namespace Collections_gyakorlas
 {
     internal class Program
     {
@@ -176,30 +178,105 @@
             #endregion
 
             #region Harmadik feladat - beépített metódusok
+            Console.WriteLine("\nHarmadik feladat========================");
+            /*
+            * Hozz létre egy új gyümölcsöt
+            * Nézd meg, hogy benne van-e a gyümölcs listában - még nem szabad benne lennie
+            * Helyezd be a listában az utolsó előtti helyre
+            * Írd ki, mi van a 4-es indexű helyen a listában (neve)
+            */
+            Console.WriteLine();
+            Gyumolcs kiwi = new Gyumolcs("kiwi", 0.3, "zöld", 56);
+            bool kiwiBenneVane = gyumolcsok.Contains(kiwi);
+            Console.WriteLine($"Benne van-e a kiwi: {kiwiBenneVane}");
+
+            gyumolcsok.Insert(gyumolcsok.Count - 2, kiwi);
+            Console.WriteLine($"Negyedik index gyümölcs neve: {gyumolcsok[4].Nev}");
 
             /*
-             * Hozz létre egy új gyümölcsöt
-             * Nézd meg, hogy benne van-e a gyümölcs listában - még nem szabad benne lennie
-             * Helyezd be a listában az utolsó előtti helyre
-             * Írd ki, mi van a 4-es indexű helyen a listában
-             */
+            * Hozz létre egy új gyümölcsöt
+            * Nézd meg, hogy benne van-e a gyümölcs listában - még nem szabad benne lennie
+            * Helyezd be a listában az utolsó helyre
+            * Írd ki, mi van a 0 indexű helyen a listában
+            */
+            Console.WriteLine();
+            Gyumolcs dinnye = new Gyumolcs("dinnye", 4.0, "zöld", 250);
+            bool dinnyeBenneVane = gyumolcsok.Contains(dinnye);
+            Console.WriteLine($"Benne van-e a dinnye: {dinnyeBenneVane}");
 
+            gyumolcsok.Insert(gyumolcsok.Count - 1, dinnye);
+            Console.WriteLine($"Nulladik index gyümölcs neve: {gyumolcsok[0].Nev}");
             /*
-             * Hozz létre egy új gyümölcsöt
-             * Nézd meg, hogy benne van-e a gyümölcs listában - még nem szabad benne lennie
-             * Helyezd be a listában az utolsó helyre
-             * Írd ki, mi van a 0 indexű helyen a listában
-             */
-
+            * Helyezd be az utolsó helyre a banánt (hogy 2 banán legyena listában)
+            * Írd ki, hogy mi a banán indexe
+            */
+            Console.WriteLine();
+            gyumolcsok.Insert(gyumolcsok.Count - 1, banan);
+            Console.WriteLine($"Banán indexe: {gyumolcsok.IndexOf(banan)}");
+            /* 
+            * Írd ki a listában lévő gyümölcsök nevét
+            * Töröld ki a banánt a listából
+            * Írd ki a listában lévő gyümölcsök nevét
+            */
+            Console.WriteLine("\nGyümölcsök:");
+            foreach(Gyumolcs gy in gyumolcsok)
+            {
+                Console.WriteLine(gy.Nev);
+            }
+            gyumolcsok.Remove(banan);
+            Console.WriteLine("\nBanán remove:");
+            foreach (Gyumolcs gy in gyumolcsok)
+            {
+                Console.WriteLine(gy.Nev);
+            }
+            /* 
+            * Add hozzá a banánt a listához
+            * Írd ki a listában lévő gyümölcsök nevét
+            * Töröld ki az utolsó indexen lévő gyümölcsöt a listából
+            * Írd ki a listában lévő gyümölcsök nevét
+            */
+            Console.WriteLine("\nPlusz egy banán: ");
+            gyumolcsok.Add(banan);
+            foreach (Gyumolcs gy in gyumolcsok)
+            {
+                Console.WriteLine(gy.Nev);
+            }
+            gyumolcsok.RemoveAt(gyumolcsok.Count - 1);
+            Console.WriteLine("\nUtolsó indexen lévőt kivesszük: ");
+            foreach (Gyumolcs gy in gyumolcsok)
+            {
+                Console.WriteLine(gy.Nev);
+            }
             /*
-             * Hozz létre 2 új gyümölcsöt, hozz létre egy új listát és helyezd bele a 2  gyümölcsöt.
-             * Nézd meg mindkét listában, hogy benne van-e az 'alma' - az újban benne kell lennie, a régiben nem
-             * Helyezd az új listát a régi végére
-             * Írd ki, mi van a az utolsó és utolsó előtti indexű helyen a régi listában
-             * 
-             * Helyezd az új listát a régi listába megint, de most úgy, hogy a 2-es indexről kezdődve illeszd be
-             */
+            * Hozz létre 2 új gyümölcsöt, hozz létre egy új listát és helyezd bele a 2  gyümölcsöt.
+            * Nézd meg mindkét listában, hogy benne van-e az 'alma' - az újban benne kell lennie, a régiben nem
+            * Helyezd az új listát a régi végére
+            * Írd ki, mi van a az utolsó és utolsó előtti indexű helyen a régi listában
+            * 
+            * Helyezd az új listát a régi listába megint, de most úgy, hogy a 2-es indexről kezdődve illeszd be
+            */
+            Console.WriteLine("\nKét új gyümölcs");
+            Gyumolcs szolo = new Gyumolcs("szőlő", 0.5, "lila", 55);
+            Gyumolcs ananasz = new Gyumolcs("ananász", 3.0, "sárga", 150);
 
+            List<Gyumolcs> gyumolcsok2 = new List<Gyumolcs>();
+            gyumolcsok2.Add(szolo);
+            gyumolcsok2.Add(ananasz);
+
+            Console.WriteLine(gyumolcsok.Contains(alma));
+            Console.WriteLine(gyumolcsok2.Contains(alma));
+
+            gyumolcsok.AddRange(gyumolcsok2);
+
+            Console.WriteLine($"Utolsó: {gyumolcsok[gyumolcsok.Count - 1].Nev}");
+            Console.WriteLine($"Utolsó előtti: {gyumolcsok[gyumolcsok.Count - 2].Nev}");
+
+            gyumolcsok.InsertRange(2, gyumolcsok2);
+            Console.WriteLine("\nInsertRange: ");
+            foreach (Gyumolcs gy in gyumolcsok)
+            {
+                Console.WriteLine(gy.Nev);
+            }
             #endregion
 
             #region Negyedik feladat - dictionary kiírás
