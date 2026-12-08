@@ -120,19 +120,59 @@
             /*
              * Írd ki a gyümölcsök átlag súlyát
              */
-
+            Console.WriteLine();
+            int gyumolcsokSzama = gyumolcsok.Count;
+            double osszSuly = 0;
+            foreach (Gyumolcs gy in gyumolcsok)
+            {
+                osszSuly += gy.Suly;
+            }
+            double atlagSuly = osszSuly / gyumolcsokSzama;
+            Console.WriteLine($"A gyumolcsok átlag súlya: {atlagSuly}");
+            Console.WriteLine($"A gyumolcsok átlag súlya: {Math.Round(atlagSuly, 2)}");
             /*
              * Írd ki a gyümölcsök átlag árát
              */
-
+            Console.WriteLine();
+            double osszAr = 0;
+            foreach (Gyumolcs gy in gyumolcsok)
+            {
+                osszAr += gy.Ar;
+            }
+            double atlagAr = osszAr / gyumolcsokSzama;
+            Console.WriteLine($"A gyumolcsok átlag ára: {Math.Round(atlagAr, 2)} Ft");
             /*
              * Írd ki a piros gyümölcsök átlag árát
              */
-
+            Console.WriteLine();
+            int pirosok = 0;
+            double osszPirosAr = 0;
+            foreach (Gyumolcs gy in gyumolcsok)
+            {
+                if(gy.Szin == "piros")
+                {
+                    osszPirosAr += gy.Ar;
+                    pirosok++;
+                } 
+            }
+            double atlagPirosAr = osszPirosAr / pirosok;
+            Console.WriteLine($"A piros gyumolcsok átlag ára: {Math.Round(atlagPirosAr, 2)} Ft");
             /*
              * Írd ki azon gyümölcsök átlag súlyát, amik 1.0 súly alatt vannak
              */
-
+            Console.WriteLine();
+            int konnyuek = 0;
+            double osszKonnyuSuly = 0;
+            foreach (Gyumolcs gy in gyumolcsok)
+            {
+                if (gy.Suly < 1.0)
+                {
+                    osszKonnyuSuly += gy.Suly;
+                    konnyuek++;
+                }
+            }
+            double atlagKonnyuSuly = osszKonnyuSuly / konnyuek;
+            Console.WriteLine($"A 1.0-nál kevesebb súlyú gyumolcsok átlag súlya: {Math.Round(atlagKonnyuSuly, 2)}");
             #endregion
 
             #region Harmadik feladat - beépített metódusok
